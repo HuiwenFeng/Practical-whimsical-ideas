@@ -1,2 +1,58 @@
-# Practical-whimsical-ideas
-Turn the ideas that come to light in daily life into reality
+# 穷游背包客旅行规划（Budget Backpacker Travel Planner）
+
+一个给穷游背包客用的 Codex Skill：输入出发城市、目的地、天数、日期和预算，自动生成**手绘水彩风格的图文旅行计划**（单文件 HTML + Word）。
+
+## ✨ 功能特性
+
+- **行**：线形/环线线路规划、火车买票提醒（含星期几与起售时间）、国际航班对比（廉航/行李额度/比价链接）
+- **住**：青旅推荐（全女青旅优先），多平台预订链接，青旅-景点通勤图（可缩放拖拽）
+- **食**：每城本地必吃清单（老店/人均/穷游贴士）
+- **衣**：按季节与当地气候的背包打包清单（可勾选）
+- **地图化线路总览**：单国行程用该国省份图（内置中国/泰国/日本/越南/马来西亚，其他国家按需生成），多国行程用世界地图；线形/环线自动匹配线形图/环形图
+- **每日点对点交通链**：跨省/跨城段文字速查，市内段手绘交通图（滚轮缩放、拖拽平移）
+- **出发前 Checklist**：证件/现金/通讯/安全应急，可打勾
+- **每日花费追踪**：预算参考 + 实际花费自动求和，超支标红
+- **输出**：自包含单文件 HTML（图片 base64 内嵌，离线可用）+ Word 版
+
+## 📦 安装
+
+将本仓库克隆或复制到 Codex skills 目录：
+
+```bash
+# macOS / Linux
+git clone https://github.com/<你的用户名>/budget-backpacker-travel-planner.git ~/.codex/skills/budget-backpacker-travel-planner
+```
+
+重启 Codex 后即可使用，触发词：`穷游背包客旅行规划` / `规划穷游旅行` / `制定火车出行线路`。
+
+## 🚀 使用示例
+
+> 用 穷游背包客旅行规划 帮我规划：9月10日从成都出发，线形玩 7 天到丽江，想看自然风光和古城，预算 2000。
+
+> 用 穷游背包客旅行规划 帮我规划：10月1日从成都出发，曼谷→清迈→拜县→清莱 7 天环线，预算 3200。
+
+## 🗂️ 目录结构
+
+```
+budget-backpacker-travel-planner/
+├── SKILL.md                 # 技能主说明与执行流程
+├── assets/                  # 模板与底图资源
+│   ├── travel-plan-template.html   # 手绘水彩风模板（含中国/世界/东南亚/泰国/日本/越南/马来西亚底图）
+│   ├── china-map.svg / world-map.svg / ...  # 各国省份底图
+│   └── city-coords.js       # 城市坐标表
+├── references/              # 行/住/食/衣/产出规范
+└── scripts/                 # 日期生成、省份图生成、Word 导出脚本
+```
+
+## 📄 脚本
+
+| 脚本 | 用途 |
+| --- | --- |
+| `scripts/gen_plan_dates.py` | 生成每日日期/星期/抢票日期对照表 |
+| `scripts/gen_country_province_map.py` | 按需生成任意国家省份底图（GeoBoundaries 全球数据源） |
+| `scripts/export_plan.py` | 导出 Word 版（图片内嵌） |
+
+## ⚠️ 说明
+
+- 行程信息（车次/票价/门票/汇率）为规划时查询结果，出发前请以 12306、航司官网与景区官方复核
+- 单文件 HTML 为自包含格式，图片以 base64 内嵌，下载后任何浏览器离线可开

@@ -1,0 +1,4 @@
+interface:
+  display_name: "穷游背包客旅行规划"
+  short_description: "穷游火车+青旅旅行规划，含线路、买票提醒、美食、季节打包与手绘图文计划"
+  default_prompt: "Use $budget-backpacker-travel-planner 帮我规划一次穷游：8月20日从杭州出发，环线玩5天回杭州，想看自然风光和古镇，预算1500元。"
